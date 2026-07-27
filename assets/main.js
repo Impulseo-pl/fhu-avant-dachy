@@ -255,6 +255,9 @@
     });
     cand.forEach(function (el) {
       var t = (el.textContent || '').trim();
+      // ⛔ numeracja z zerem wiodącym („01", „02" w liście usług) to NIE statystyka -
+      // animowanie zamieniało „01" na „1", a przed wejściem w kadr pokazywało samo „0".
+      if (/^0\d/.test(t) || el.closest('.svc-row, .fu-list, .proces-line')) return;
       var m = t.match(/^(\d{1,6})([.,]\d{1,2})?\s*([+%a-zA-Zł]{0,3})$/);
       if (!m) return;
       var val = parseFloat(m[1] + (m[2] ? '.' + m[2].slice(1) : ''));
